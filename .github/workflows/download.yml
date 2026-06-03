@@ -1,0 +1,16 @@
+name: Download Docker Image
+on: [workflow_dispatch] # 允许手动点击运行
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pull and Save Image
+        run: |
+          docker pull projectdiscovery/nuclei:v3.8.0
+          docker save -o nuclei_v3.8.0.tar projectdiscovery/nuclei:v3.8.0
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: docker-tarball
+          path: nuclei_v3.8.0.tar
